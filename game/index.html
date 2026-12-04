@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starward Survey — a space exploration game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game-canvas"></canvas>
+
+<header id="topbar">
+  <div class="brand">
+    <div class="brand-name">STARWARD SURVEY</div>
+    <div class="brand-sub" id="objective-text">Chart 40 samples across Aurelia, then dock home.</div>
+  </div>
+  <div class="resources">
+    <div class="resource">
+      <span class="resource-label">FUEL</span>
+      <span class="bar"><span class="fill fuel" id="fuel-fill"></span></span>
+      <span class="resource-value" id="fuel-text">100%</span>
+    </div>
+    <div class="resource">
+      <span class="resource-label">HULL</span>
+      <span class="bar"><span class="fill hull" id="hull-fill"></span></span>
+      <span class="resource-value" id="hull-text">100%</span>
+    </div>
+    <div class="resource">
+      <span class="resource-label">SAMPLES</span>
+      <span class="resource-value" id="samples-text">0/40 charted · 0 in hold</span>
+    </div>
+    <div class="resource">
+      <span class="resource-label">CREDITS</span>
+      <span class="resource-value" id="credits-text">30 cr</span>
+    </div>
+    <div class="resource">
+      <span class="resource-label">TIME</span>
+      <span class="resource-value" id="clock-text">00:00</span>
+    </div>
+    <button id="mute-button" type="button">Sound: on (M)</button>
+  </div>
+</header>
+
+<aside id="log-panel">
+  <h2>SURVEY LOG</h2>
+  <ul id="log-list"></ul>
+</aside>
+
+<footer id="bottombar">
+  <div id="hint-bar">W thrust · A/D turn · S brake · SPACE scan · E dock · click map to autopilot</div>
+  <button id="scan-button" type="button">SCAN (hold)</button>
+</footer>
+
+<section id="dock-panel" class="hidden">
+  <h2>BEACON STATION</h2>
+  <p id="dock-status"></p>
+  <div class="dock-buttons">
+    <button id="btn-refuel" type="button">Refuel +10 (2 cr) [F]</button>
+    <button id="btn-sell" type="button">Sell samples (5 cr each) [G]</button>
+    <button id="btn-repair" type="button">Repair hull (8 cr) [R]</button>
+    <button id="btn-undock" type="button">Undock [E]</button>
+  </div>
+</section>
+
+<section id="title-screen" class="overlay">
+  <div class="overlay-card">
+    <h1>STARWARD SURVEY</h1>
+    <p class="tagline">One ship. One star. Eight worlds and three lost signals — and a survey that has to come home.</p>
+    <p>Pilot the survey ship <strong>Kestrel</strong> across the Aurelia system. Fly close to a world and hold <strong>Space</strong> to scan it; every discovery is logged and worth samples. Fuel burns when you thrust, the asteroid belts and the star itself will hurt you, and Beacon Station sells fuel and repairs for credits you earn by selling samples.</p>
+    <p>Chart <strong>40 samples</strong>, then dock at Beacon Station to complete the survey. Run out of hull — or drift dark on empty tanks — and the mission ends.</p>
+    <ul class="controls">
+      <li><strong>W / ↑</strong> thrust &nbsp;·&nbsp; <strong>A / D</strong> turn &nbsp;·&nbsp; <strong>S / ↓</strong> brake</li>
+      <li><strong>Space</strong> scan (hold) &nbsp;·&nbsp; <strong>Click map</strong> autopilot</li>
+      <li><strong>E</strong> dock / undock &nbsp;·&nbsp; <strong>F</strong> refuel &nbsp;·&nbsp; <strong>G</strong> sell &nbsp;·&nbsp; <strong>R</strong> repair</li>
+      <li><strong>P</strong> pause &nbsp;·&nbsp; <strong>M</strong> mute</li>
+    </ul>
+    <button id="start-button" type="button">LAUNCH THE SURVEY</button>
+  </div>
+</section>
+
+<section id="pause-screen" class="overlay hidden">
+  <div class="overlay-card">
+    <h1>PAUSED</h1>
+    <p>Kestrel holds position. The system waits.</p>
+    <button id="resume-button" type="button">RESUME</button>
+  </div>
+</section>
+
+<section id="end-screen" class="overlay hidden">
+  <div class="overlay-card">
+    <h1 id="end-title" class="end-title win">SURVEY COMPLETE</h1>
+    <p id="end-body"></p>
+    <button id="restart-button" type="button">FLY AGAIN (R)</button>
+  </div>
+</section>
+
+<div id="selftest"></div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
